@@ -83,7 +83,15 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (token) headers.Authorization = `Bearer ${token}`;
   if (typeof options.body === 'string') headers['Content-Type'] = 'application/json';
 
-  const response = await fetch(`${API_URL}${path}`, { ...options, headers });
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, { ...options, headers });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new ApiError(0, 'Cannot reach the API server. Configure VITE_API_URL to the deployed API URL and redeploy.');
+    }
+    throw error;
+  }
 
   const isSignInRequest = /^\/api\/auth\/(signin|signup|google|google-config)$/.test(path);
   if (response.status === 401 && !isSignInRequest) {
@@ -94,7 +102,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   const data = await response.json().catch(() => null);
   if (!response.ok) {
-    const message = (data as { error?: string } | null)?.error ?? 'Request failed.';
+    const message = (data as { error?: string } | null)?.error
+      ?? (response.status === 404
+        ? 'API endpoint not found. Configure VITE_API_URL for the deployed API server.'
+        : 'Request failed.');
     throw new ApiError(response.status, message);
   }
   return data as T;
