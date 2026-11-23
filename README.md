@@ -1,4 +1,4 @@
-# bigbasket ITAM
+# Bigbasket ITAM
 
 Internal IT asset management workspace for Bigbasket — asset register and lifecycle, employee equipment requests, inventory, warranties, write-offs, invoices, and notifications. Self-hosted: Node.js API + SQLite.
 

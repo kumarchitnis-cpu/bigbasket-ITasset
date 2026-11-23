@@ -224,9 +224,9 @@ function AuthScreen({ onAuth }: { onAuth: (user: AppUser) => void }) {
     <div className="auth-shell">
       <div className="auth-visual">
         <div className="auth-brand">
-          <img className="brand-logo auth-logo" src="/images/images.jpeg" alt="Bigbasket" />
+          <img className="brand-logo auth-logo" src="/images/bigbasket-mark.png" alt="Bigbasket ITAM logo" />
           <div>
-            <div className="brand-name">bigbasket</div>
+            <div className="brand-name">Bigbasket ITAM</div>
             <div className="brand-subtitle">IT OPERATIONS</div>
           </div>
         </div>
@@ -248,8 +248,8 @@ function AuthScreen({ onAuth }: { onAuth: (user: AppUser) => void }) {
       <div className="auth-panel">
         <div className="auth-panel-inner">
           <div className="auth-mobile-brand">
-            <img className="brand-logo auth-logo" src="/images/images.jpeg" alt="Bigbasket" />
-            <div className="brand-name">bigbasket</div>
+            <img className="brand-logo auth-logo" src="/images/bigbasket-mark.png" alt="Bigbasket ITAM logo" />
+            <div className="brand-name">Bigbasket ITAM</div>
           </div>
           <span className="eyebrow">{mode === 'sign-in' ? 'Welcome back' : 'Create your workspace account'}</span>
           <h2>{mode === 'sign-in' ? 'Sign in to operations' : 'Start with your team'}</h2>
@@ -310,7 +310,7 @@ function AuthScreen({ onAuth }: { onAuth: (user: AppUser) => void }) {
               setMessage('');
             }}
           >
-            {mode === 'sign-in' ? 'New to Bigbasket? Create an account' : 'Already have an account? Sign in'}
+            {mode === 'sign-in' ? 'New to Bigbasket ITAM? Create an account' : 'Already have an account? Sign in'}
           </button>
           <div className="auth-footnote">
             <ShieldCheck size={14} /> Role-aware access, audit history, and private documents

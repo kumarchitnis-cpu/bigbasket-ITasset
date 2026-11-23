@@ -141,7 +141,7 @@ function QrCodeGraphic({ asset }: { asset: Asset }) {
 function AssetLabel({ asset }: { asset: Asset }) {
   return (
     <article className="inventory-asset-label">
-      <span className="inventory-sticker-brand">Bigbasket</span>
+      <span className="inventory-sticker-brand">Bigbasket ITAM</span>
       <div className="inventory-sticker-content">
         <strong>{asset.manufacturer} {asset.model}</strong>
         <span>{asset.category} · {asset.serial_number}</span>
