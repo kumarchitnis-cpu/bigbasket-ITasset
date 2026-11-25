@@ -224,7 +224,7 @@ function AuthScreen({ onAuth }: { onAuth: (user: AppUser) => void }) {
     <div className="auth-shell">
       <div className="auth-visual">
         <div className="auth-brand">
-          <img className="brand-logo auth-logo" src="/images/bigbasket-mark.png" alt="Bigbasket ITAM logo" />
+          <img className="brand-logo auth-logo" src={`${import.meta.env.BASE_URL}images/bigbasket-mark.png`} alt="Bigbasket ITAM logo" />
           <div>
             <div className="brand-name">Bigbasket ITAM</div>
             <div className="brand-subtitle">IT OPERATIONS</div>
@@ -248,7 +248,7 @@ function AuthScreen({ onAuth }: { onAuth: (user: AppUser) => void }) {
       <div className="auth-panel">
         <div className="auth-panel-inner">
           <div className="auth-mobile-brand">
-            <img className="brand-logo auth-logo" src="/images/bigbasket-mark.png" alt="Bigbasket ITAM logo" />
+            <img className="brand-logo auth-logo" src={`${import.meta.env.BASE_URL}images/bigbasket-mark.png`} alt="Bigbasket ITAM logo" />
             <div className="brand-name">Bigbasket ITAM</div>
           </div>
           <span className="eyebrow">{mode === 'sign-in' ? 'Welcome back' : 'Create your workspace account'}</span>

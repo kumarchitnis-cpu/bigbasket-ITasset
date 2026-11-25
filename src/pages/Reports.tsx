@@ -631,7 +631,7 @@ export function ReportsView({ assets, invoices, requests, receipts, writeOffs, m
         <section className="report-print-sheet" aria-hidden="true">
           <header className="report-print-brand">
             <div className="report-print-logo">
-              <img src="/images/bigbasket-mark.png" alt="Bigbasket ITAM logo" />
+              <img src={`${import.meta.env.BASE_URL}images/bigbasket-mark.png`} alt="Bigbasket ITAM logo" />
             </div>
             <div>
               <strong>Bigbasket ITAM</strong>

@@ -201,7 +201,7 @@ export function TopNav({
       <header className={`top-nav ${searchOpen ? 'search-open' : ''}`} role="banner">
         <div className="top-nav-inner">
           <div className="top-nav-brand">
-            <img className="brand-logo top-nav-logo" src="/images/bigbasket-mark.png" alt="Bigbasket ITAM logo" />
+            <img className="brand-logo top-nav-logo" src={`${import.meta.env.BASE_URL}images/bigbasket-mark.png`} alt="Bigbasket ITAM logo" />
             <div>
               <div className="brand-name top-nav-brand-name">Bigbasket ITAM</div>
               <div className="brand-subtitle top-nav-brand-subtitle">IT OPERATIONS</div>
@@ -398,7 +398,7 @@ export function TopNav({
           <X size={18} />
         </button>
         <div className="sidebar-brand">
-          <img className="brand-logo" src="/images/bigbasket-mark.png" alt="Bigbasket ITAM logo" />
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/bigbasket-mark.png`} alt="Bigbasket ITAM logo" />
           <div className="sidebar-brand-copy">
             <div className="brand-name">Bigbasket ITAM</div>
             <div className="brand-subtitle">{roleLabel(user.role)}</div>
