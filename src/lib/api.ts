@@ -103,8 +103,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     const message = (data as { error?: string } | null)?.error
-      ?? (response.status === 404
-        ? 'API endpoint not found. Configure VITE_API_URL for the deployed API server.'
+      ?? (response.status === 404 || response.status === 405
+        ? 'API endpoint unavailable. Configure VITE_API_URL for the deployed API server.'
         : 'Request failed.');
     throw new ApiError(response.status, message);
   }
